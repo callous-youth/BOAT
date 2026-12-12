@@ -1,0 +1,16 @@
+{
+    "fo_op": null,
+    "gm_op": ["NGD"],
+    "na_op": ["RAD"],
+    "device": "cuda",
+    "lower_iters": 2,
+    "lower_lr": 0.02,
+    "upper_lr": 0.04,
+    "return_grad": false,
+    "accumulate_grad": false,
+    "copy_last_param": true,
+    "fo_ol_batch_input": false,
+    "GDA": {"alpha_init": 0.0, "alpha_decay": 1.0},
+    "RGT": {"truncate_iter": 0},
+    "CG": {"k": 3, "tolerance": 1e-10}
+}

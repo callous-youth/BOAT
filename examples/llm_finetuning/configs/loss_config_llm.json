@@ -1,0 +1,10 @@
+{
+    "lower_level_loss": {
+        "function": "examples.llm_finetuning.configs.loss_func_llm.ll_loss",
+        "params": {"l2": 0.0001}
+    },
+    "upper_level_loss": {
+        "function": "examples.llm_finetuning.configs.loss_func_llm.ul_loss",
+        "params": {}
+    }
+}
