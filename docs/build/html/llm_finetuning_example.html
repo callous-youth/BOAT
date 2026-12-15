@@ -1,0 +1,172 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LLM Fine-Tuning &mdash; BOAT-Torch 0.0.1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=dfc096c9" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=d45e8c67"></script>
+      <script src="_static/doctools.js?v=9a2dae69"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="Meta-Learning" href="meta_learning_example.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            BOAT-Torch
+              <img src="_static/logo.jpg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Installation Guide:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="description.html">BOAT Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="install_guide.html">Installation and Usage Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="boat_torch.html">BOAT-Torch Structure</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Example:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="data_hyper_cleaning_example.html">Data HyperCleaning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="l2_regularization_example.html">L2 Regularization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="meta_learning_example.html">Meta-Learning</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">LLM Fine-Tuning</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#step-1-install-dependencies">Step 1: Install Dependencies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#step-2-set-up-the-model-and-data">Step 2: Set Up the Model and Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#step-3-configure-boat">Step 3: Configure BOAT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#step-4-run-and-compare-solvers">Step 4: Run and Compare Solvers</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">BOAT-Torch</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">LLM Fine-Tuning</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/llm_finetuning_example.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="llm-fine-tuning">
+<h1>LLM Fine-Tuning<a class="headerlink" href="#llm-fine-tuning" title="Link to this heading"></a></h1>
+<p>Fine-tune Pythia-1B to predict the topic of an AG News article while learning
+which label sources to trust. Given a news article followed by <code class="docutils literal notranslate"><span class="pre">\nTopic:</span></code>,
+the model generates a single topic token, such as <code class="docutils literal notranslate"> <span class="pre">Sports</span></code>.</p>
+<section id="step-1-install-dependencies">
+<h2>Step 1: Install Dependencies<a class="headerlink" href="#step-1-install-dependencies" title="Link to this heading"></a></h2>
+<p>Use a CUDA GPU and a CUDA-enabled PyTorch installation. From the BOAT
+repository root, install the extra packages.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="nv">transformers</span><span class="o">==</span><span class="m">4</span>.45.1<span class="w"> </span><span class="nv">pyarrow</span><span class="o">==</span><span class="m">17</span>.0.0<span class="w"> </span>safetensors<span class="w"> </span>huggingface-hub
+</pre></div>
+</div>
+</section>
+<section id="step-2-set-up-the-model-and-data">
+<h2>Step 2: Set Up the Model and Data<a class="headerlink" href="#step-2-set-up-the-model-and-data" title="Link to this heading"></a></h2>
+<p>The first run downloads <a class="reference external" href="https://huggingface.co/EleutherAI/pythia-1b">Pythia-1B</a>
+and <a class="reference external" href="https://huggingface.co/datasets/fancyzhx/ag_news">AG News</a> automatically.
+For offline use, pass <code class="docutils literal notranslate"><span class="pre">--model</span> <span class="pre">PATH</span></code> for the checkpoint and tokenizer, and
+<code class="docutils literal notranslate"><span class="pre">--data-dir</span> <span class="pre">PATH</span></code> for the directory containing <code class="docutils literal notranslate"><span class="pre">train.parquet</span></code> and <code class="docutils literal notranslate"><span class="pre">test.parquet</span></code>.</p>
+</section>
+<section id="step-3-configure-boat">
+<h2>Step 3: Configure BOAT<a class="headerlink" href="#step-3-configure-boat" title="Link to this heading"></a></h2>
+<p>The example simulates annotators with different error rates. BOAT learns how
+much weight to give each source without knowing those rates.</p>
+<ul class="simple">
+<li><p><strong>Lower level.</strong> NGD updates a LoRA adapter in the final transformer block
+using the source-weighted loss on noisy labels.</p></li>
+<li><p><strong>Upper level.</strong> Adam adjusts the source weights using a separate set of
+clean labels. Choose RAD, NS or CG to compute the hypergradient.</p></li>
+</ul>
+<p>In <code class="docutils literal notranslate"><span class="pre">examples/llm_finetuning/configs/</span></code>, edit <code class="docutils literal notranslate"><span class="pre">boat_config_llm.json</span></code> for solver
+settings and learning rates. <code class="docutils literal notranslate"><span class="pre">loss_config_llm.json</span></code> selects the objectives
+defined in <code class="docutils literal notranslate"><span class="pre">loss_func_llm.py</span></code>.</p>
+</section>
+<section id="step-4-run-and-compare-solvers">
+<h2>Step 4: Run and Compare Solvers<a class="headerlink" href="#step-4-run-and-compare-solvers" title="Link to this heading"></a></h2>
+<p>Run a single solver with <code class="docutils literal notranslate"><span class="pre">--na_op</span></code>. The default is <code class="docutils literal notranslate"><span class="pre">RAD</span></code>.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>examples/llm_finetuning/llm_finetuning.py<span class="w"> </span>--na_op<span class="w"> </span>CG
+</pre></div>
+</div>
+<p>Use <code class="docutils literal notranslate"><span class="pre">--compare</span></code> to run all three solvers and two equal-weight LoRA baselines.
+The <code class="docutils literal notranslate"><span class="pre">uniform</span></code> baseline uses only noisy labels. The <code class="docutils literal notranslate"><span class="pre">pooled</span></code> baseline also
+includes the clean upper-level examples.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>examples/llm_finetuning/llm_finetuning.py<span class="w"> </span>--compare<span class="w"> </span>--seeds<span class="w"> </span><span class="m">42</span><span class="w"> </span><span class="m">43</span><span class="w"> </span><span class="m">44</span>
+</pre></div>
+</div>
+<p>By default, <code class="docutils literal notranslate"><span class="pre">examples/data/llm_finetuning/results.json</span></code> contains the test scores
+and learned source weights. Each <code class="docutils literal notranslate"><span class="pre">&lt;seed&gt;/&lt;method&gt;/</span></code> directory contains
+<code class="docutils literal notranslate"><span class="pre">adapter.safetensors</span></code>. BOAT runs also write both training losses to <code class="docutils literal notranslate"><span class="pre">loss.json</span></code>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="meta_learning_example.html" class="btn btn-neutral float-left" title="Meta-Learning" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Yaohua Liu.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

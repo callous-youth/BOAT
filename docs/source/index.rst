@@ -26,7 +26,7 @@ In this section, we explain the core components of BOAT, how to install the PyTo
 Running Example
 ----------------------------
 
-The running examples of data hypercleaning, meta learning and l2 regularization are organized as follows.
+These examples cover data hyper-cleaning, L2 regularization, meta-learning and LLM fine-tuning.
 
 .. toctree::
    :maxdepth: 2
@@ -35,6 +35,7 @@ The running examples of data hypercleaning, meta learning and l2 regularization 
    data_hyper_cleaning_example.md
    l2_regularization_example.md
    meta_learning_example.md
+   llm_finetuning_example.md
 
 Indices and tables
 ==================

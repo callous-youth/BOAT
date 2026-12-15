@@ -13,6 +13,8 @@ conda activate boat
 
 > **Note:** `examples/meta_learning` requires `torchmeta==1.8.0` and is recommended to run with `torch==1.9.1+cu111` and `python==3.8`.
 
+> **Note:** [LLM fine-tuning](llm_finetuning_example.md) requires a CUDA GPU and extra Python packages. The first run downloads Pythia-1B and AG News.
+
 ### 2. Install BOAT
 You can install the latest stable version from PyPI or the latest development version from *GitHub*:
 ```bash
@@ -36,6 +38,8 @@ python examples/data_hyper_cleaning/data_hyper_cleaning.py --gm_op NGD --na_op R
 python examples/L2_Reg/l2_regularization.py --gm_op NGD --na_op RAD
 
 python examples/meta_learning/meta_learning.py --fo_op GAFFO
+
+python examples/llm_finetuning/llm_finetuning.py --na_op CG --steps 10
 ```
 Note: The test_*.py files under the data hyper-cleaning and
 meta-learning example directories are pytest coverage tests used by GitHub

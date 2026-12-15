@@ -6,6 +6,10 @@ Historical entries are intentionally brief because detailed release notes were n
 
 ## [Unreleased]
 
+### Added
+
+- Added an [LLM fine-tuning example](docs/source/llm_finetuning_example.md) that learns source weights for noisy AG News labels while fine-tuning Pythia-1B with LoRA.
+
 ## [1.1.1] - 2026-08-15
 
 ### Changed
